@@ -1,0 +1,160 @@
+:root {
+  --figma-bg: #ffffff;
+  --figma-bg-hover: #f5f5f5;
+  --figma-text: #333333;
+  --figma-text-secondary: #888888;
+  --figma-border: #e5e5e5;
+  --figma-primary: #18A0FB;
+  --figma-primary-hover: #1282cc;
+  --font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background-color: var(--figma-bg);
+  color: var(--figma-text);
+  font-size: 12px;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+h1, h3 {
+  margin: 0 0 12px 0;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 14px;
+}
+
+h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--figma-text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.controls, .data-table, .preview, .actions {
+  margin-bottom: 20px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.control-group.row {
+  flex-direction: row;
+  gap: 16px;
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+select, input[type="text"], input[type="number"] {
+  border: 1px solid var(--figma-border);
+  border-radius: 2px;
+  padding: 8px;
+  font-size: 12px;
+  font-family: var(--font-family);
+  outline: none;
+  background: white;
+}
+
+select:focus, input[type="text"]:focus, input[type="number"]:focus {
+  border-color: var(--figma-primary);
+}
+
+.data-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.data-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.data-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-btn {
+  background: transparent;
+  border: 1px dashed var(--figma-border);
+  color: var(--figma-text);
+  padding: 6px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-weight: 500;
+  width: 100%;
+}
+
+.add-btn:hover {
+  background: var(--figma-bg-hover);
+}
+
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--figma-text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 2px;
+}
+
+.remove-btn:hover {
+  color: red;
+  background: #ffeeee;
+}
+
+.svg-container {
+  border: 1px solid var(--figma-border);
+  border-radius: 4px;
+  background-color: #fafafa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 10px;
+}
+
+.primary-btn {
+  background: var(--figma-primary);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  width: 100%;
+  font-size: 12px;
+}
+
+.primary-btn:hover {
+  background: var(--figma-primary-hover);
+}
