@@ -1,6 +1,6 @@
 figma.showUI(__html__, { width: 500, height: 650 });
 
-figma.ui.onmessage = msg => {
+figma.ui.onmessage = (msg: { type: string; svg: string; title?: string }) => {
   if (msg.type === 'INSERT_CHART') {
     const { svg, title } = msg;
     

@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# Graph SVGs for Figma
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Graph SVGs is an offline Figma plugin for building editable SVG charts from typed data or copied spreadsheet tables.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 20 chart types, including grouped, stacked, mixed, scatter, waterfall, lollipop, funnel, polar, radial, bubble, and gauge charts
+- Live chart-type switching and size presets
+- Compact gallery previews with category filters
+- Chart-specific controls for bars, lines, areas, points, radial charts, funnels, pyramids, bubbles, and gauges
+- Editable categories, series, colors, dimensions, typography, backgrounds, grids, axes, legends, labels, and depth effects
+- CSV, Google Sheets, and Excel clipboard import, including quoted CSV fields
+- Direct insertion as an editable SVG in the center of the Figma viewport
+- Keyboard-accessible metallic interface
 
-## React Compiler
+## Development
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Validate and build the single-file plugin bundle:
+
+```bash
+npx tsc -b --noEmit
+npm run lint
+npm run build
+```
+
+The generated Figma files are written to `dist/`. Import `manifest.json` as a development plugin in Figma.
+
+## Spreadsheet format
+
+Copy a table whose first row contains series names and whose first column contains category names:
+
+```text
+Month    North    South
+January  42       35
+February 51       47
+```
+
+The plugin accepts tab-separated spreadsheet data and comma-separated CSV data.
