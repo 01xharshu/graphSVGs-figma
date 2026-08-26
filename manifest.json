@@ -1,12 +1,17 @@
 {
   "name": "Graph SVGs",
-  "id": "1234567890",
+  "id": "1674313156467630799",
   "api": "1.0.0",
   "main": "dist/code.js",
   "ui": "dist/index.html",
-  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "editorType": [
+    "figma"
+  ],
   "networkAccess": {
-    "allowedDomains": ["none"],
+    "allowedDomains": [
+      "none"
+    ],
     "reasoning": "Offline plugin"
   }
 }
